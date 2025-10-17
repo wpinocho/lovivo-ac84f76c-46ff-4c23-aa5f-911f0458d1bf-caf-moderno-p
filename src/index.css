@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 240 10% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 8% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 280 100% 70%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 30 100% 60%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 320 100% 65%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 5% 20%;
+    --input: 240 5% 20%;
+    --ring: 280 100% 70%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 240 10% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 280 100% 70%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 240 5% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 5% 20%;
+    --sidebar-ring: 280 100% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-purple-orange {
+    background: linear-gradient(135deg, hsl(280, 100%, 70%) 0%, hsl(30, 100%, 60%) 100%);
+  }
+  
+  .gradient-pink-purple {
+    background: linear-gradient(135deg, hsl(320, 100%, 65%) 0%, hsl(280, 100%, 70%) 100%);
+  }
+  
+  .gradient-dark {
+    background: linear-gradient(135deg, hsl(240, 10%, 8%) 0%, hsl(240, 8%, 12%) 100%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(280, 100%, 70%) 0%, hsl(30, 100%, 60%) 50%, hsl(320, 100%, 65%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px hsl(280, 100%, 70%), 0 0 40px hsl(280, 100%, 70%);
+  }
+
+  .glow-orange {
+    box-shadow: 0 0 20px hsl(30, 100%, 60%), 0 0 40px hsl(30, 100%, 60%);
+  }
+
+  .glow-pink {
+    box-shadow: 0 0 20px hsl(320, 100%, 65%), 0 0 40px hsl(320, 100%, 65%);
+  }
+
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+  }
+
+  .card-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-glow::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, hsl(280, 100%, 70%) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .card-glow:hover::before {
+    opacity: 0.1;
+  }
+}
